@@ -1,0 +1,22 @@
+{% extends 'movies/base.html' %}
+
+{% block body %}
+    <h2>Welcome to the Movie Collection</h2>
+    <p>Discover and manage your favorite movies!</p>
+    <a href="{% url 'movie_list' %}" class="btn">Browse All Movies →</a>
+</div>
+
+<div class="featured">
+    <h3>Featured Movies</h3>
+    <div class="movie-grid">
+        {% for movie in featured_movies %}
+        <div class="movie-card">
+            <h3>{{ movie.title }}</h3>
+            <p>{{ movie.year }}</p>
+            <p>{{ movie.genre }}</p>
+            <a href="{% url 'movie_detail' movie.id %}" class="btn-small">View Details →</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
